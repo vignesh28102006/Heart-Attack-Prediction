@@ -51,11 +51,16 @@ def download_uci_dataset(dest_path: Path = RAW_DATA_PATH) -> pd.DataFrame:
             raise RuntimeError(f"Failed to fetch dataset from all sources: {fallback_e}")
 
     # Standardize target to binary (0: healthy, 1: disease present)
-    df[TARGET_COLUMN] = (df[TARGET_COLUMN] > 0).astype(int)
+    target = pd.to_numeric(df[TARGET_COLUMN], errors="coerce")
+    if not target.isin([0, 1, 2, 3, 4]).all():
+        raise ValueError("Cleveland dataset contains missing or invalid target labels")
+    df[TARGET_COLUMN] = (target > 0).astype(int)
 
     # Cast numeric columns appropriately
     for col in ["age", "trestbps", "chol", "thalach", "oldpeak"]:
         df[col] = pd.to_numeric(df[col], errors="coerce")
+
+    validate_schema(df)
 
     # Save to disk
     df.to_csv(dest_path, index=False)
