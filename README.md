@@ -1,16 +1,16 @@
-# CardioSense | Heart Disease Prediction System
+![CardioSense cover with a waveform.](.github/assets/project-cover.jpg)
 
-An end-to-end Machine Learning web application designed to predict cardiovascular disease risk based on clinical and exercise diagnostic indicators. Built from scratch with Python, Scikit-learn, XGBoost, PostgreSQL, SQLAlchemy, and Streamlit.
+# CardioSense
 
----
+CardioSense is an educational machine-learning study using the UCI Cleveland Heart Disease dataset. It compares Logistic Regression, Random Forest, and XGBoost and presents the results in a Streamlit dashboard.
 
-## 1. Project Overview & Clinical Context
+[Set up the project](#5-installation--setup) · [View ROC curves](models/roc_curves.png) · [Engineering Library](https://github.com/vignesh28102006)
 
-In cardiovascular medicine, missing an active disease case (**False Negative**) carries severe consequences, potentially leading to untreated myocardial infarction or sudden cardiac death. Conversely, a **False Positive** merely prompts confirmatory non-invasive testing (such as stress echocardiography or CT coronary angiography). 
+## 1. Project Overview
 
-For this reason, this system optimizes decision thresholds and model selection for **Recall (Sensitivity)** as the primary clinical metric, while sustaining strong ROC-AUC, Precision, and F1-score.
+The evaluation uses recall as the primary model-selection metric and reports ROC-AUC, precision, and F1 to show how the models compare. Selection uses cross-validation on the training split, with a separate holdout set for the final evaluation.
 
-### Project Stack:
+### Project Stack
 - **Core ML:** Python 3.12, Pandas, NumPy, Scikit-learn, XGBoost
 - **Visualization:** Matplotlib, Seaborn
 - **Database & ORM:** PostgreSQL, SQLAlchemy (with automated local SQLite fallback)
@@ -132,8 +132,8 @@ heart-disease-prediction/
 ### 5.1 Clone & Virtual Environment
 ```bash
 # Clone the repository
-git clone <repo-url>
-cd heart-disease-prediction
+git clone https://github.com/vignesh28102006/Heart-Attack-Prediction.git
+cd Heart-Attack-Prediction
 
 # Create and activate virtual environment
 python -m venv .venv
